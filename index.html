@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IEAD Jardim Aurélio — Transformando vidas através da Palavra de Deus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#182B4D;
+    --navy-deep:#0F1D36;
+    --gold:#C99A3E;
+    --rose:#D98F98;
+    --cream:#FAF6EE;
+    --paper:#F3EEE1;
+    --ink:#211D17;
+    --line: rgba(24,43,77,0.14);
+    --arch: 999px 999px 0 0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'Work Sans', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--gold);
+  }
+
+  /* ---------- Arch motif (signature element) ---------- */
+  .arch-frame{
+    border-radius: var(--arch);
+    overflow:hidden;
+    position:relative;
+  }
+  .arch-frame::after{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:inherit;
+    box-shadow: inset 0 0 0 6px rgba(250,246,238,0.9);
+    pointer-events:none;
+  }
+  .stained-cap{
+    height:14px;
+    background: linear-gradient(90deg, var(--gold) 0 33%, var(--rose) 33% 66%, var(--navy) 66% 100%);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,238,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);}
+  .brand-text{line-height:1.05;}
+  .brand-text .name{font-family:'Fraunces',serif; font-weight:700; font-size:1.02rem; color:var(--navy-deep);}
+  .brand-text .tag{font-size:0.62rem; letter-spacing:0.06em; color:#6b6455; text-transform:uppercase;}
+  nav.links{display:flex; gap:26px; font-size:0.86rem; font-weight:500;}
+  nav.links a{color:var(--navy-deep); position:relative; padding:4px 0;}
+  nav.links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  nav.links a:hover::after{transform:scaleX(1);}
+  .nav-cta{
+    background:var(--navy-deep); color:var(--cream); padding:10px 20px;
+    border-radius:999px; font-size:0.82rem; font-weight:600; white-space:nowrap;
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--navy-deep);}
+  .burger{display:none; background:none; border:none; font-size:1.4rem; color:var(--navy-deep); cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:var(--navy-deep);
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:56px;
+    align-items:center; padding-bottom:60px;
+  }
+  .hero-copy .eyebrow{color:var(--gold);}
+  .hero-copy h1{
+    color:var(--cream);
+    font-size:clamp(2.3rem, 4vw, 3.4rem);
+    line-height:1.06;
+    margin:16px 0 20px;
+  }
+  .hero-copy h1 em{color:var(--gold); font-style:normal;}
+  .hero-copy p{
+    color:#D9D3C4; font-size:1.05rem; line-height:1.6; max-width:480px; margin-bottom:30px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:999px; font-weight:600; font-size:0.92rem;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--gold); color:var(--navy-deep);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid rgba(250,246,238,0.35); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+  .hero-media{position:relative;}
+  .hero-media .arch-frame{
+    height:440px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .hero-media img{width:100%; height:100%; object-fit:cover;}
+  .hero-media .verse-chip{
+    position:absolute; bottom:-24px; left:-24px;
+    background:var(--cream); color:var(--navy-deep);
+    padding:16px 20px; border-radius:16px; max-width:260px;
+    box-shadow:0 18px 40px -14px rgba(0,0,0,0.4);
+    font-family:'Fraunces',serif; font-size:0.95rem; font-weight:500; line-height:1.4;
+  }
+  .verse-chip span{display:block; margin-top:6px; font-family:'Work Sans',sans-serif; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+  .hero-strip{
+    border-top:1px solid rgba(250,246,238,0.12);
+    padding:18px 0;
+  }
+  .hero-strip .wrap{
+    display:flex; gap:40px; flex-wrap:wrap; justify-content:space-between;
+    color:#B9B2A0; font-size:0.82rem;
+  }
+  .hero-strip strong{color:var(--cream); font-weight:600;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:620px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.8rem,2.6vw,2.5rem); margin-top:12px; color:var(--navy-deep);}
+  .section-head p{margin-top:16px; color:#5B5546; font-size:1.02rem; line-height:1.6;}
+  .band-alt{background:var(--paper);}
+
+  /* ---------- Ministries grid ---------- */
+  .ministries{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .m-card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:20px 20px 14px 14px;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .m-card:hover{transform:translateY(-6px); box-shadow:0 24px 40px -20px rgba(24,43,77,0.25);}
+  .m-media{height:170px; position:relative; overflow:hidden;}
+  .m-media img{width:100%; height:100%; object-fit:cover;}
+  .m-media.no-img{
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:2.6rem; color:var(--cream);
+  }
+  .m-body{padding:22px 22px 26px; flex:1; display:flex; flex-direction:column;}
+  .m-body .eyebrow{margin-bottom:8px;}
+  .m-body h3{font-size:1.2rem; color:var(--navy-deep); margin-bottom:8px;}
+  .m-body p{font-size:0.9rem; color:#5B5546; line-height:1.55; flex:1;}
+  .m-body .tag-line{
+    margin-top:14px; font-size:0.78rem; font-weight:600; color:var(--gold);
+    text-transform:uppercase; letter-spacing:0.05em;
+  }
+
+  /* ---------- Offering / PIX section ---------- */
+  .give{
+    display:grid; grid-template-columns:0.95fr 1.05fr; gap:60px; align-items:center;
+  }
+  .give-copy .eyebrow{color:var(--gold);}
+  .give-copy h2{color:var(--cream); margin-top:12px; font-size:clamp(1.8rem,2.6vw,2.4rem);}
+  .give-copy p{color:#D9D3C4; margin-top:18px; line-height:1.65; max-width:480px;}
+  .give-verse{
+    margin-top:28px; padding-left:18px; border-left:3px solid var(--gold);
+    color:var(--cream); font-family:'Fraunces',serif; font-style:normal; font-size:1.05rem; line-height:1.5;
+  }
+  .give-verse cite{display:block; margin-top:8px; font-family:'Work Sans',sans-serif; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-style:normal;}
+  .give-card{
+    background:var(--cream); border-radius:24px; padding:32px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.45);
+  }
+  .give-card-top{display:flex; align-items:center; gap:14px; margin-bottom:22px;}
+  .give-card-top img{width:46px; height:46px; border-radius:50%; border:2px solid var(--gold);}
+  .give-card-top .t1{font-family:'Fraunces',serif; font-weight:600; font-size:1rem; color:var(--navy-deep);}
+  .give-card-top .t2{font-size:0.75rem; color:#7a7362;}
+  .qr-box{
+    display:flex; gap:22px; align-items:center;
+    background:var(--paper); border-radius:16px; padding:18px;
+  }
+  .qr-box img{width:120px; height:120px; object-fit:contain; background:#fff; border-radius:10px; border:1px solid var(--line); padding:6px;}
+  .qr-info .label{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:#7a7362; font-weight:600;}
+  .qr-info .key{
+    font-family:'Fraunces',serif; font-size:1.05rem; color:var(--navy-deep); margin-top:4px;
+    word-break:break-all;
+  }
+  .copy-btn{
+    margin-top:10px; font-size:0.72rem; font-weight:700; color:var(--gold);
+    background:none; border:none; cursor:pointer; letter-spacing:0.04em; text-transform:uppercase;
+    padding:0;
+  }
+  .give-steps{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+  .give-steps li{
+    list-style:none; display:flex; gap:10px; font-size:0.88rem; color:#4c473b; align-items:flex-start;
+  }
+  .give-steps li .n{
+    flex:0 0 22px; height:22px; border-radius:50%; background:var(--navy); color:var(--cream);
+    font-size:0.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px;
+  }
+
+  /* ---------- Partners ---------- */
+  .partners-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  }
+  .p-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:18px;
+    padding:22px; text-align:center;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .p-card:hover{transform:translateY(-5px); box-shadow:0 20px 36px -18px rgba(24,43,77,0.22);}
+  .p-card .p-logo{
+    width:96px; height:96px; margin:0 auto 16px; border-radius:50%;
+    overflow:hidden; border:2px solid var(--gold); background:#fff;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .p-card .p-logo img{width:100%; height:100%; object-fit:cover;}
+  .p-card .p-name{font-family:'Fraunces',serif; font-weight:600; font-size:1rem; color:var(--navy-deep);}
+  .p-card .p-handle{margin-top:4px; font-size:0.82rem; color:var(--gold); font-weight:600;}
+  .partners-note{margin-top:26px; font-size:0.85rem; color:#7a7362; text-align:center;}
+
+  /* ---------- Location / footer ---------- */
+  .location{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    border-radius:24px; overflow:hidden;
+    box-shadow:0 30px 60px -25px rgba(24,43,77,0.35);
+  }
+  .location-media{position:relative; min-height:380px;}
+  .location-media img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .location-copy{
+    background:var(--navy-deep); color:var(--cream); padding:48px 44px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .location-copy .eyebrow{color:var(--gold);}
+  .location-copy h2{margin-top:12px; font-size:clamp(1.6rem,2.2vw,2rem);}
+  .loc-row{display:flex; gap:14px; margin-top:22px; align-items:flex-start;}
+  .loc-row .ic{
+    width:34px; height:34px; border-radius:50%; background:rgba(201,154,62,0.18);
+    display:flex; align-items:center; justify-content:center; flex:0 0 34px; color:var(--gold); font-size:1rem;
+  }
+  .loc-row .t{font-size:0.92rem; color:#D9D3C4; line-height:1.5;}
+  .loc-row strong{display:block; color:var(--cream); font-size:0.95rem; margin-bottom:2px;}
+
+  footer{background:var(--navy-deep); color:#9C9584; padding:40px 0 30px; border-top:1px solid rgba(250,246,238,0.08);}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:0.8rem;}
+  .foot-brand{display:flex; align-items:center; gap:10px; color:var(--cream); font-family:'Fraunces',serif; font-weight:600;}
+  .foot-brand img{width:30px; height:30px; border-radius:50%;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr; padding-bottom:40px;}
+    .hero-media{order:-1;}
+    .hero-media .arch-frame{height:320px;}
+    .verse-chip{display:none;}
+    .ministries{grid-template-columns:repeat(2,1fr);}
+    .partners-grid{grid-template-columns:repeat(2,1fr);}
+    .give{grid-template-columns:1fr;}
+    .location{grid-template-columns:1fr;}
+    .location-media{min-height:260px;}
+  }
+  @media (max-width: 560px){
+    .ministries{grid-template-columns:1fr;}
+    .partners-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+    .qr-box{flex-direction:column; text-align:center;}
+    .foot-row{flex-direction:column; align-items:flex-start;}
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#topo">
+      <img src="images/logo.jpg" alt="Logo IEAD Jardim Aurélio">
+      <div class="brand-text">
+        <div class="name">IEAD Jardim Aurélio</div>
+        <div class="tag">Assembleia de Deus · Min. Belém</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="#dizimos">Dízimos</a>
+      <a href="#jovens">Jovens</a>
+      <a href="#adolescentes">Adolescentes</a>
+      <a href="#irmas">Irmãs</a>
+      <a href="#criancas">Crianças</a>
+      <a href="#parceiros">Parceiros</a>
+      <a href="#local">Local</a>
+    </nav>
+    <a class="nav-cta" href="#dizimos">Dízimos e ofertas</a>
+    <button class="burger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:64px;">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Assembleia de Deus · Jardim Aurélio</span>
+          <h1>Transformando vidas <em>através</em> da Palavra de Deus</h1>
+          <p>Uma casa para toda a família: crianças, adolescentes, jovens e irmãs — cada geração com um lugar para crescer na fé e servir em comunidade.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#dizimos">Contribuir agora</a>
+            <a class="btn btn-ghost" href="#local">Como chegar</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="arch-frame">
+            <div class="stained-cap"></div>
+            <img src="images/hero-sanctuary.jpg" alt="Culto na IEAD Jardim Aurélio">
+          </div>
+          <div class="verse-chip">
+            "Cada um dê conforme determinou em seu coração."
+            <span>2 Coríntios 9:7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="wrap">
+        <div><strong>Setor 71</strong> — Ministério Belém</div>
+        <div><strong>4 ministérios</strong> ativos: Crianças, Adolescentes, Jovens e Irmãs</div>
+        <div><strong>Dízimos e ofertas</strong> via Pix, com QR Code</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINISTÉRIOS -->
+  <section id="ministerios">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ministérios</span>
+        <h2>Um espaço para cada fase da vida</h2>
+        <p>De pequenos a experientes, cada grupo tem sua própria linguagem — mas a mesma missão: viver e anunciar a Palavra de Deus.</p>
+      </div>
+
+      <div class="ministries">
+
+        <div class="m-card" id="jovens">
+          <div class="m-media" style="background:#fff; display:flex; align-items:center; justify-content:center; padding:22px;">
+            <img src="images/umadeb-logo.png" alt="Logo UMADEB SP" style="height:100%; width:auto; object-fit:contain;">
+          </div>
+          <div class="m-body">
+            <span class="eyebrow">Jovens</span>
+            <h3>UMADEB</h3>
+            <p>União de Mocidade da igreja: encontros, louvor e discipulado para jovens que querem viver a fé com ousadia e propósito.</p>
+            <span class="tag-line">Comunhão &amp; propósito</span>
+          </div>
+        </div>
+
+        <div class="m-card" id="adolescentes">
+          <div class="m-media" style="background:#fff; display:flex; align-items:center; justify-content:center; padding:18px;">
+            <img src="images/creio-logo.jpg" alt="Logo Creio - Sou filho, sou livre" style="height:100%; width:auto; object-fit:contain;">
+          </div>
+          <div class="m-body">
+            <span class="eyebrow">Adolescentes</span>
+            <h3>Creio</h3>
+            <p>Ministério de adolescentes com identidade própria: "Sou filho, sou livre" — um convite para viver a liberdade que só a fé dá.</p>
+            <span class="tag-line">Sou filho, sou livre</span>
+          </div>
+        </div>
+
+        <div class="m-card" id="irmas">
+          <div class="m-media">
+            <img src="images/irmas.jpg" alt="Círculo de Oração — irmãs da igreja">
+          </div>
+          <div class="m-body">
+            <span class="eyebrow">Irmãs</span>
+            <h3>Círculo de Oração</h3>
+            <p>Mulheres unidas em intercessão, cantando e orando pela igreja, pelas famílias e por cada necessidade da comunidade.</p>
+            <span class="tag-line">Intercessão &amp; louvor</span>
+          </div>
+        </div>
+
+        <div class="m-card" id="criancas">
+          <div class="m-media">
+            <img src="images/kids.jpg" alt="Ministério infantil — crianças cantando na igreja">
+          </div>
+          <div class="m-body">
+            <span class="eyebrow">Crianças</span>
+            <h3>Ministério Infantil</h3>
+            <p>Um lugar seguro e alegre para os pequenos aprenderem sobre o amor de Deus através de música, histórias e brincadeiras.</p>
+            <span class="tag-line">Fé desde cedo</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DÍZIMOS E OFERTAS -->
+  <section id="dizimos" class="hero" style="padding:96px 0;">
+    <div class="wrap">
+      <div class="give">
+        <div class="give-copy">
+          <span class="eyebrow">Dízimos e ofertas</span>
+          <h2>Dar é um ato de fé e gratidão</h2>
+          <p>Sua contribuição sustenta a obra de Deus na igreja: os ministérios, as ações sociais e a estrutura para receber cada família que chega.</p>
+          <blockquote class="give-verse">
+            "Deus ama quem dá com alegria."
+            <cite>2 Coríntios 9:7</cite>
+          </blockquote>
+        </div>
+
+        <div class="give-card">
+          <div class="give-card-top">
+            <img src="images/logo.jpg" alt="Logo da igreja">
+            <div>
+              <div class="t1">Assembleia de Deus — Min. Belém</div>
+              <div class="t2">Setor 71</div>
+            </div>
+          </div>
+
+          <div class="qr-box">
+            <img src="images/pix-qr-clean.png" alt="QR Code para pagamento via Pix">
+            <div class="qr-info">
+              <div class="label">Pix · CNPJ</div>
+              <div class="key" id="pixKey">62769.500005451</div>
+              <button class="copy-btn" onclick="copyPix()">Copiar chave</button>
+            </div>
+          </div>
+
+          <ul class="give-steps">
+            <li><span class="n">1</span> Abra o app do seu banco e escolha pagar com Pix.</li>
+            <li><span class="n">2</span> Escaneie o QR Code ou cole a chave CNPJ acima.</li>
+            <li><span class="n">3</span> Envie o comprovante no WhatsApp da igreja, informando sua congregação: <strong style="color:var(--navy-deep)">(11) 4244-7515</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCEIROS -->
+  <section id="parceiros" class="band-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Comunidade</span>
+        <h2>Empresas parceiras</h2>
+        <p>Negócios de irmãos da igreja que apoiam e são apoiados pela nossa comunidade — comprar de quem faz é também apoiar sonhos.</p>
+      </div>
+      <div class="partners-grid">
+        <a class="p-card" href="https://instagram.com/ateliedafran_oficial11" target="_blank" rel="noopener">
+          <div class="p-logo"><img src="images/fran-logo.png" alt="Ateliê da Fran"></div>
+          <div class="p-name">Ateliê da Fran</div>
+          <div class="p-handle">@ateliedafran_oficial11</div>
+        </a>
+        <a class="p-card" href="https://instagram.com/doces_deia" target="_blank" rel="noopener">
+          <div class="p-logo"><img src="images/deia-logo.png" alt="Deia Doces"></div>
+          <div class="p-name">Deia Doces</div>
+          <div class="p-handle">@doces_deia</div>
+        </a>
+        <a class="p-card" href="https://instagram.com/ebenezerssp" target="_blank" rel="noopener">
+          <div class="p-logo"><img src="images/ebenezer-logo.png" alt="Ebenézer Personalizados"></div>
+          <div class="p-name">Ebenézer Personalizados</div>
+          <div class="p-handle">@ebenezerssp</div>
+        </a>
+        <a class="p-card" href="https://instagram.com/debogomes2024_" target="_blank" rel="noopener">
+          <div class="p-logo"><img src="images/debora-logo.png" alt="Débora Lavanderia"></div>
+          <div class="p-name">Débora Lavanderia</div>
+          <div class="p-handle">@debogomes2024_</div>
+        </a>
+      </div>
+      <p class="partners-note">Quer indicar seu negócio como parceiro da igreja? Fale com a liderança pelo WhatsApp (11) 4244-7515.</p>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section id="local">
+    <div class="wrap">
+      <div class="location">
+        <div class="location-media">
+          <img src="images/fachada1.jpg" alt="Fachada da igreja Assembleia de Deus, Ministério Belém, Setor 71">
+        </div>
+        <div class="location-copy">
+          <span class="eyebrow">Visite-nos</span>
+          <h2>Você tem um lugar aqui</h2>
+
+          <div class="loc-row">
+            <div class="ic">📍</div>
+            <div class="t"><strong>Endereço</strong>Rua Maria Clara da Silva Santana, 134 — Jardim Aurélio</div>
+          </div>
+          <div class="loc-row">
+            <div class="ic">🏛️</div>
+            <div class="t"><strong>Congregação</strong>Assembleia de Deus — Ministério Belém, Setor 71</div>
+          </div>
+          <div class="loc-row">
+            <div class="ic">💬</div>
+            <div class="t"><strong>WhatsApp</strong>(11) 4244-7515</div>
+          </div>
+
+          <div class="hero-actions" style="margin-top:28px;">
+            <a class="btn btn-primary" href="https://wa.me/551142447515" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a class="btn btn-ghost" href="https://share.google/6H0EYG0Hssmn9tZue" target="_blank" rel="noopener">Como chegar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img src="images/logo.jpg" alt="Logo IEAD Jardim Aurélio">
+        IEAD Jardim Aurélio
+      </div>
+      <div>Rua Maria Clara da Silva Santana, 134 · Jardim Aurélio</div>
+      <div>© 2026 Assembleia de Deus — Min. Belém, Setor 71</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function copyPix(){
+    const key = document.getElementById('pixKey').innerText.replace(/\./g,'');
+    navigator.clipboard.writeText(key).then(()=>{
+      const btn = document.querySelector('.copy-btn');
+      const original = btn.innerText;
+      btn.innerText = 'Copiado!';
+      setTimeout(()=>{ btn.innerText = original; }, 1800);
+    });
+  }
+</script>
+
+</body>
+</html>
