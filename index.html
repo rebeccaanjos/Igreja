@@ -94,7 +94,40 @@
     transition:background .2s ease;
   }
   .nav-cta:hover{background:var(--gold); color:var(--navy-deep);}
-  .burger{display:none; background:none; border:none; font-size:1.4rem; color:var(--navy-deep); cursor:pointer;}
+  .burger{display:none; background:none; border:none; cursor:pointer; padding:6px; flex:0 0 auto;}
+  .burger-icon{
+    position:relative; display:block; width:24px; height:2px; background:var(--navy-deep);
+    transition:background .2s ease .1s;
+  }
+  .burger-icon::before, .burger-icon::after{
+    content:""; position:absolute; left:0; width:24px; height:2px; background:var(--navy-deep);
+    transition:transform .25s ease, top .25s ease;
+  }
+  .burger-icon::before{top:-8px;}
+  .burger-icon::after{top:8px;}
+  .burger.open .burger-icon{background:transparent;}
+  .burger.open .burger-icon::before{top:0; transform:rotate(45deg);}
+  .burger.open .burger-icon::after{top:0; transform:rotate(-45deg);}
+
+  .mobile-menu{
+    display:none; flex-direction:column;
+    max-height:0; overflow:hidden;
+    background:var(--cream); border-top:1px solid transparent;
+    transition:max-height .32s ease;
+  }
+  .mobile-menu.open{
+    max-height:520px; border-top:1px solid var(--line);
+  }
+  .mobile-menu a{
+    padding:16px 28px; font-size:0.98rem; font-weight:500; color:var(--navy-deep);
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:active{background:var(--paper);}
+  .mobile-menu a.mm-cta{
+    background:var(--navy-deep); color:var(--cream); font-weight:600;
+    text-align:center; border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a.mm-cta:active{background:var(--gold); color:var(--navy-deep);}
 
   /* ---------- Hero ---------- */
   .hero{
@@ -282,6 +315,8 @@
   @media (max-width: 980px){
     nav.links{display:none;}
     .burger{display:block;}
+    .mobile-menu{display:flex;}
+    .nav-cta{display:none;}
     .hero-grid{grid-template-columns:1fr; padding-bottom:40px;}
     .hero-media{order:-1;}
     .hero-media .arch-frame{height:320px;}
@@ -320,7 +355,7 @@
         <div class="tag">Assembleia de Deus · Min. Belém</div>
       </div>
     </a>
-    <nav class="links">
+    <nav class="links" id="navLinks">
       <a href="#dizimos">Dízimos</a>
       <a href="#jovens">Jovens</a>
       <a href="#adolescentes">Adolescentes</a>
@@ -330,8 +365,21 @@
       <a href="#local">Local</a>
     </nav>
     <a class="nav-cta" href="#dizimos">Dízimos e ofertas</a>
-    <button class="burger" aria-label="Abrir menu">☰</button>
+    <button class="burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="burger-icon"></span>
+    </button>
   </div>
+
+  <!-- Mobile dropdown menu -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#dizimos" class="mm-cta">Dízimos e ofertas</a>
+    <a href="#jovens">Jovens · UMADEB</a>
+    <a href="#adolescentes">Adolescentes · Creio</a>
+    <a href="#irmas">Irmãs · Círculo de Oração</a>
+    <a href="#criancas">Crianças</a>
+    <a href="#parceiros">Parceiros</a>
+    <a href="#local">Local</a>
+  </nav>
 </header>
 
 <main id="topo">
@@ -567,6 +615,25 @@
       setTimeout(()=>{ btn.innerText = original; }, 1800);
     });
   }
+
+  // Mobile hamburger menu
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function closeMenu(){
+    burgerBtn.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+  }
+  function toggleMenu(){
+    const isOpen = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  burgerBtn.addEventListener('click', toggleMenu);
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => { if(window.innerWidth > 980) closeMenu(); });
 </script>
 
 </body>
